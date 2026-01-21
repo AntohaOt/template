@@ -121,3 +121,26 @@ docker-compose exec web ruff check .
 
 All containers run health checks and do not run as root user.
 
+## fix commands
+
+# Остановите системный nginx
+
+```bash
+sudo systemctl stop nginx
+```
+
+# Или если systemctl не работает:
+
+```bash
+sudo service nginx stop
+```
+
+# Проверьте, что порт 80 свободен
+
+```bash
+sudo lsof -i :80
+```
+
+```bash
+wsl -e bash -c "cd /mnt/m/prep_kval/EXAM && docker-compose exec web python manage.py createsuperuser"
+```
